@@ -434,8 +434,8 @@ class GaussianModelPlanes(GaussianModel):
         )
         opacities = self._opacity.detach().cpu().numpy()
 
-        # save in world coordinates (fused)
-        scale = self.get_scaling.detach().cpu().numpy()
+        # PLY stores log-scales, including the scales adjusted by plane constraints.
+        scale = self.scaling_inverse_activation(self.get_scaling).detach().cpu().numpy()
         rotation = self.get_rotation.detach().cpu().numpy()
 
         dtype_full = [
